@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>E-Induction: อบรมความปลอดภัยและสิ่งแวดล้อม</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: #f4f7f6;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    /* ส่วนหัว */
+    .header {
+      background: linear-gradient(135deg, #2980b9 0%, #1a5276 100%);
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .header i {
+      font-size: 24px;
+    }
+    .header h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    /* คอนเทนเนอร์หลัก */
+    .container {
+      padding: 20px;
+    }
+
+    /* ส่วนแสดงวิดีโอ (Responsive แบบ 16:9) */
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%; /* สัดส่วน 16:9 */
+      height: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      background-color: #000;
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ส่วนเนื้อหาคำอธิบาย */
+    .content-box {
+      background-color: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+    }
+    .content-box h3 {
+      margin-top: 0;
+      color: #2c3e50;
+      font-size: 16px;
+    }
+    .content-box p, .content-box li {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.6;
+    }
+    .content-box ul {
+      padding-left: 20px;
+      margin-bottom: 0;
+    }
+
+    /* ปุ่มทำข้อสอบ */
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: white;
+      background-color: #27ae60;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      transition: background-color 0.3s;
+    }
+    .btn-submit:hover:not(:disabled) {
+      background-color: #219653;
+    }
+    
+    /* สถานะเมื่อปุ่มถูกล็อก */
+    .btn-submit:disabled {
+      background-color: #bdc3c7;
+      cursor: not-allowed;
+    }
+
+    /* ข้อความนับเวลาถอยหลัง */
+    #countdown-text {
+      text-align: center;
+      font-size: 13px;
+      color: #e74c3c;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <i class="fa-solid fa-graduation-cap"></i>
+    <h2>ระบบปฐมนิเทศ (E-Induction)</h2>
+  </div>
+
+  <div class="container">
+    
+    <div class="video-wrapper">
+      <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?controls=1&rel=0" allowfullscreen></iframe>
+    </div>
+
+    <div class="content-box">
+      <h3>หัวข้อการอบรมก่อนเข้าปฏิบัติงาน</h3>
+      <p>ผู้ปฏิบัติงานทุกคนต้องรับชมวิดีโอนี้ให้จบ เพื่อทำความเข้าใจ:</p>
+      <ul>
+        <li>กฎระเบียบความปลอดภัยและอาชีวอนามัย (PPE)</li>
+        <li>การขออนุญาตทำงานเสี่ยง (Work Permit) และ JSA</li>
+        <li>มาตรการลดผลกระทบสิ่งแวดล้อม (การแยกขยะ และการจัดการน้ำเสีย)</li>
+        <li>แผนระงับเหตุฉุกเฉิน และจุดรวมพล</li>
+      </ul>
+    </div>
+
+    <button id="exam-btn" class="btn-submit" onclick="window.location.href='https://forms.office.com/Pages/ResponsePage.aspx?id=...'" disabled>
+      <i class="fa-solid fa-file-pen"></i> เริ่มทำแบบทดสอบ
+    </button>
+    <div id="countdown-text">ปุ่มจะปลดล็อกเมื่อรับชมวิดีโอจบ (เหลือเวลา <span id="time">5</span> วินาที)</div>
+
+  </div>
+
+  <script>
+    // ตั้งเวลาหน่วง (วินาที) ให้เท่ากับความยาววิดีโอ (อันนี้ตั้งไว้ 5 วินาทีเพื่อทดสอบ)
+    let timeLeft = 5; 
+    const examBtn = document.getElementById('exam-btn');
+    const countdownText = document.getElementById('countdown-text');
+    const timeSpan = document.getElementById('time');
+
+    const timer = setInterval(() => {
+      timeLeft--;
+      timeSpan.innerText = timeLeft;
+
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        // ปลดล็อกปุ่ม
+        examBtn.disabled = false;
+        examBtn.innerHTML = '<i class="fa-solid fa-file-pen"></i> เริ่มทำแบบทดสอบ (คลิก)';
+        // ซ่อนข้อความนับเวลา
+        countdownText.style.display = 'none';
+      }
+    }, 1000); // ทำงานทุกๆ 1 วินาที (1000 ms)
+  </script>
+
+</body>
+</html>
